@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Tạo link theo dõi</title></head>
+<body>
+  <h1>Tạo link Facebook giả để theo dõi</h1>
+  <form method="POST">
+    <input type="url" name="real_url" required placeholder="https://facebook.com">
+    <button type="submit">Tạo link</button>
+  </form>
+  {% if tracking_link %}
+    <p>Link giả: <a href="{{ tracking_link }}" target="_blank">{{ tracking_link }}</a></p>
+  {% endif %}
+</body>
+</html>

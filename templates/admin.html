@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Log truy cập</title></head>
+<body>
+  <h1>Danh sách truy cập</h1>
+  <table border="1">
+    <tr>
+      <th>Thời gian</th><th>IP</th><th>Lat</th><th>Long</th><th>Chính xác</th><th>Trình duyệt</th><th>Bản đồ</th>
+    </tr>
+    {% for log in logs %}
+    <tr>
+      <td>{{ log.timestamp }}</td>
+      <td>{{ log.ip }}</td>
+      <td>{{ log.latitude | default("N/A") }}</td>
+      <td>{{ log.longitude | default("N/A") }}</td>
+      <td>{{ log.accuracy | default("N/A") }}</td>
+      <td>{{ log.user_agent }}</td>
+      <td>
+        {% if log.latitude and log.longitude %}
+          <a href="https://www.google.com/maps?q={{ log.latitude }},{{ log.longitude }}" target="_blank">Xem</a>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
